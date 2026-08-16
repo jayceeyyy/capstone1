@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TouriSense - Bohol Regenerative Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#2e150b",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#603f33",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "secondary-fixed": "#cfe5ff",
+                        "surface-dim": "#d9dadb",
+                        "inverse-primary": "#91d78a",
+                        "on-secondary-container": "#004470",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "outline": "#717a6d",
+                        "on-secondary-fixed": "#001d34",
+                        "primary": "#00450d",
+                        "surface-tint": "#2a6b2c",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed-variant": "#004a78",
+                        "tertiary-container": "#6c493d",
+                        "on-primary-fixed": "#002203",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "on-tertiary-container": "#e9baaa",
+                        "on-surface-variant": "#41493e",
+                        "surface-container": "#edeeef",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed-dim": "#99cbff",
+                        "tertiary-fixed-dim": "#ebbcac",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#acf4a4",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-container": "#90d689",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c0c9bb",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "tertiary-fixed": "#ffdbcf",
+                        "inverse-surface": "#2e3132",
+                        "secondary-container": "#62b4fe",
+                        "secondary": "#00629e",
+                        "background": "#f8f9fa",
+                        "tertiary": "#523327",
+                        "primary-container": "#1b5e20",
+                        "inverse-on-surface": "#f0f1f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-desktop": "48px",
+                        "base": "8px",
+                        "xl": "32px",
+                        "max-width": "1440px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0, 69, 13, 0.4), rgba(248, 249, 250, 1));
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-background border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none sticky top-0 z-50 h-20">
+<nav class="flex justify-between items-center w-full px-margin-desktop max-w-max-width mx-auto h-full">
+<div class="flex items-center gap-base">
+<span class="font-display-lg text-display-lg font-bold text-primary dark:text-primary-fixed">TouriSense</span>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 font-label-lg text-label-lg" href="#">Destinations</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-lg text-label-lg" href="#">Recommendations</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-lg text-label-lg" href="#">Feedback</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-lg text-label-lg" href="#">Admin Dashboard</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-base hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="language">language</span>
+</button>
+<button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-lg text-label-lg">Sign In</span>
+</button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex flex-col items-center justify-center text-center px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Bohol Landscape" class="w-full h-full object-cover" data-alt="A cinematic, wide-angle shot of the lush green Chocolate Hills of Bohol during a soft sunrise. The lighting is golden and high-key, highlighting the unique conical geological formations under a clear morning sky. The visual style is premium and professional, using a natural color palette of Forest Green and Earthy Browns to evoke a sense of sustainable luxury and pristine nature." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnTXPsclXJ0kwLl7XaUhz1oqe4IOqAVldMrItlMiuVPpOozl9pHjBwlBlt4MVPHTsNTcITBjm1LiaZNHm4qpXjTmN2V5oUwkkh9y3fuo54QBLeqet3HoZ0J7QQG5yKsU6evnk25IQauIvSGBkj17DfExSAMXZ2W3FchjZpmAS13lbp3j-d0GEiRjjW_YIT2OoiebaB4-wiELyeoJ4bNOV6ZdiHVvhItcr3wVxy4X0PXRSsekertr99FwGTOmsNfm3VyudXMs-fR8Zi"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto space-y-lg">
+<h1 class="font-display-lg text-display-lg text-on-background tracking-tight">Experience Bohol, Intelligently.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Discover UNESCO Geopark wonders with AI-powered recommendations tailored to your preferences, preserving beauty for generations to come.</p>
+<!-- Search Bar -->
+<div class="mt-xl w-full max-w-2xl mx-auto bg-surface-container-lowest rounded-full p-xs shadow-lg flex items-center border border-outline-variant">
+<div class="flex-grow flex items-center px-md">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="w-full border-none focus:ring-0 bg-transparent text-body-md py-md ml-xs" placeholder="Destinations, hotels, or eco-tours..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-xl py-md rounded-full hover:bg-primary-container transition-all">Search</button>
+</div>
+<div class="flex flex-wrap justify-center gap-md pt-lg">
+<button class="px-xl py-lg bg-primary text-on-primary rounded-xl font-title-lg text-title-lg shadow-md hover:shadow-xl transition-all">Start Planning</button>
+<button class="px-xl py-lg bg-white border-2 border-secondary text-secondary rounded-xl font-title-lg text-title-lg hover:bg-secondary-fixed transition-all">Access Dashboard</button>
+</div>
+</div>
+</section>
+<!-- Stats / Analytics Bar (Micro-Interactions) -->
+<section class="py-xl bg-surface-container-low border-y border-outline-variant">
+<div class="max-w-max-width mx-auto px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+<div>
+<div class="text-primary font-display-lg text-display-lg">98%</div>
+<div class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-widest">Sustainability Score</div>
+</div>
+<div>
+<div class="text-secondary font-display-lg text-display-lg">1.2M</div>
+<div class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-widest">Annual Visitors tracked</div>
+</div>
+<div>
+<div class="text-primary font-display-lg text-display-lg">UNESCO</div>
+<div class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-widest">Global Geopark Status</div>
+</div>
+<div>
+<div class="text-secondary font-display-lg text-display-lg">4.9/5</div>
+<div class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-widest">Sentiment Index</div>
+</div>
+</div>
+</section>
+<!-- Top-Rated Destinations (Bento Grid) -->
+<section class="py-32 px-margin-desktop max-w-max-width mx-auto">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Top-Rated Destinations</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Curated by real-time traveler sentiment analytics.</p>
+</div>
+<a class="text-secondary font-label-lg text-label-lg flex items-center gap-xs" href="#">View all metrics <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="bento-grid h-[600px]">
+<div class="col-span-12 md:col-span-7 bg-white rounded-3xl overflow-hidden relative group cursor-pointer shadow-sm border border-outline-variant">
+<img alt="Panglao Island" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A serene aerial view of Alona Beach on Panglao Island at dusk. The water is a deep, translucent Ocean Blue, and the white sand is illuminated by the soft glow of beachfront eco-resorts. The atmosphere is tranquil and high-end, showcasing a sustainable tourism model with high-quality, airy visual tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAZxYOM-R7QV6kiaGNpggpwF02ZM1xK503uj5Q1PRLWZBd1jFohnRZRGqT-TUQ0H6xvS1pdq-ObMzspzuOnHnQ8VqRIhSVA0lBSVwC_-ZKHMyuKqqJmhB34Fhoiwyggk5WfdNsz0i3duMxgahZYS1kcvdkCEavn4cu2hXW4P8kc5DTNSKPlqB55mXIWNBmkQxLNzGkQ0F1d8Qiud-zeIcHoQQJkqmdwYbym9zjvs4VCQOOb8umfdFc2JpMzXFsUVdQF6SRTr3Xmny3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg text-white">
+<div class="bg-primary/90 text-on-primary px-sm py-xs rounded-full inline-block font-label-sm text-label-sm mb-base uppercase">9.8 Sentiment</div>
+<h3 class="font-headline-md text-headline-md">Panglao Island</h3>
+<p class="font-body-md text-body-md text-surface-variant">Crystal clear waters and world-class sustainable diving.</p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-5 bg-white rounded-3xl overflow-hidden relative group cursor-pointer shadow-sm border border-outline-variant">
+<img alt="Tarsier Sanctuary" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up, high-detail photograph of a Philippine Tarsier in its natural habitat in Bohol. The lighting is dappled sunlight through dense rainforest leaves, creating a soft, ethereal mood. The image focuses on the tarsier's large, soulful eyes and delicate features, emphasizing the theme of conservation and stewardship within the UNESCO Geopark." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYSd25cKiP1iCnZ6Pc2ImRzEi-Sg7E6ZmZuIBmhN0PK9s8bgS8sKKh9wadv-WJK7mWeeiZHnZBH3j91GJePgX9p2bT0H7Bv0vpVtCfn7hNhKNlg0q1Js3s1EHFNNSa4JKaFWxDvf2-RjplYhtxknSxulgRHgWsq_m-NsUB4rPQmMCv7l_WKqddVQzgk_fz2Q51tCtAKAGsKi6q4taMjmX1mzysQjbIukI4LWrH_KASmCpLntFCxaUPk-z1eYl-rtQiC-N5VHTDucrk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg text-white">
+<div class="bg-primary/90 text-on-primary px-sm py-xs rounded-full inline-block font-label-sm text-label-sm mb-base uppercase">9.5 Sentiment</div>
+<h3 class="font-headline-md text-headline-md">Corella Tarsier Sanctuary</h3>
+<p class="font-body-md text-body-md text-surface-variant">Intimate encounters with Bohol's most famous resident.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Hidden Gems Section -->
+<section class="bg-surface-container-highest py-32 px-margin-desktop overflow-hidden">
+<div class="max-w-max-width mx-auto">
+<div class="text-center mb-24">
+<h2 class="font-headline-lg text-headline-lg text-primary">Hidden Gems</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto mt-base">Promoting regenerative tourism by highlighting stunning sites off the beaten path to prevent overcrowding.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Gem 1 -->
+<div class="bg-surface rounded-2xl overflow-hidden hover:shadow-xl transition-all border border-outline-variant">
+<div class="h-64 relative">
+<img alt="Can-umantad Falls" class="w-full h-full object-cover" data-alt="A mystical shot of the Can-umantad Falls in Candijay, Bohol. The falls are captured with a long exposure, making the water appear as soft white ribbons against dark, wet rock faces. The surrounding jungle is vibrant and lush, bathed in a cool, misty atmosphere. The color palette is dominated by deep Forest Greens and crisp whites, reflecting a professional nature documentary style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAv8uYP-TCD3ZcTmwc_WaI6aSHjCxxICV3gpsp73QhFCgEIhrysTzueGosErMyLwudhqvARZtj67580RymtrWCZqspKy8tbpMQiaTjInpe96ywKTXrwWPH196XDpkIxmfeXltCoq7LiAJvanKKPOzgRS3FbCsltcdbOTRfo0yshfok_j70Odtno86tJAXBjZ-sHvrZJprC0c6vGirHF9ePiCqdzQgIhK9XutFwHY4xrQ3m5HFox-sTBzv0S8T78Vd-1MB13xg7vrsb"/>
+<div class="absolute top-md right-md bg-tertiary text-on-tertiary px-md py-xs rounded-full font-label-sm text-label-sm uppercase">Eco-Tour</div>
+</div>
+<div class="p-lg">
+<h4 class="font-title-lg text-title-lg text-primary">Can-umantad Falls</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-base">Experience the tallest waterfall in Bohol, nestled in the serene terraces of Candijay.</p>
+<div class="mt-lg flex items-center justify-between">
+<span class="flex items-center gap-xs text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Candijay
+                                </span>
+<button class="text-primary font-label-lg text-label-lg font-bold">Explore</button>
+</div>
+</div>
+</div>
+<!-- Gem 2 -->
+<div class="bg-surface rounded-2xl overflow-hidden hover:shadow-xl transition-all border border-outline-variant">
+<div class="h-64 relative">
+<img alt="Rice Terraces" class="w-full h-full object-cover" data-alt="An expansive view of the Cadapdapan Rice Terraces in Bohol. The tiered fields create intricate geometric patterns on the hillside, glowing in the soft light of a late afternoon sun. The visual style is crisp and clean, highlighting the organic agricultural heritage of the region with a professional, minimalist aesthetic and a vibrant green color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsQ5DdelvxDZvU1HTtRtp30jF0N9ARkCn5fLFH67l9X10trPX0dlyhr54JzUutpOFnG8km-_YYg22RexcDBsddk7V75Ezl3g5Qkpi_1vheYBfme4kkhLn2-R-kPPs7JMJbXEdbXaiksafJS59QbqR77wS4z0sLqGiECuXOINVpN1NR-OPEgE2Iu45UTzoErAfp3ph9tagEPir53iUKybBguxxvL-0nGFuOQbI7w7g29PCY6LdUp7ycmc0D3dNsHiUslYE3sl8EZZPG"/>
+<div class="absolute top-md right-md bg-tertiary text-on-tertiary px-md py-xs rounded-full font-label-sm text-label-sm uppercase">Heritage</div>
+</div>
+<div class="p-lg">
+<h4 class="font-title-lg text-title-lg text-primary">Cadapdapan Terraces</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-base">A breathtaking landscape of tiered emerald fields that rival the North's famous landmarks.</p>
+<div class="mt-lg flex items-center justify-between">
+<span class="flex items-center gap-xs text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Candijay
+                                </span>
+<button class="text-primary font-label-lg text-label-lg font-bold">Explore</button>
+</div>
+</div>
+</div>
+<!-- Gem 3 -->
+<div class="bg-surface rounded-2xl overflow-hidden hover:shadow-xl transition-all border border-outline-variant">
+<div class="h-64 relative">
+<img alt="Alicia Hills" class="w-full h-full object-cover" data-alt="A panoramic vista from the Binabaje Hills in Alicia, Bohol at sunrise. The rolling grassy hills are covered in a layer of low-lying morning mist, with distant mountain peaks poking through. The lighting is warm and golden, creating long shadows and a sense of vast, untouched wilderness. The design aesthetic is modern and pristine, emphasizing the stewardship of open landscapes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgjsvxnYauq3FS7Rbr1zCRVBi378-TBufy7mm9tRCEggeg7mOfQ9Np5wNjChM88dsG2ugkwWVM_a30mEin0O-tP1mhQ9lNmn7N2mlyI2925FFyD6VZaypr4nleA4qtPkJ4JlEZhDX8uwSWl_muS3OW6DpWl27Mr48HzL5-55Jam7VjO_dJL6EnS1c6UJtB-ngdp39lBlKr8G0fd0R64C93clzSkPLHWeMVYegqVqYm-8OceDjaKItvMYiR7sahhLWoMJKYJ6YG9cKZ"/>
+<div class="absolute top-md right-md bg-tertiary text-on-tertiary px-md py-xs rounded-full font-label-sm text-label-sm uppercase">Adventure</div>
+</div>
+<div class="p-lg">
+<h4 class="font-title-lg text-title-lg text-primary">Binabaje Hills</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-base">Alicia's stunning panoramic ridge lines, perfect for eco-trekking and sunrise views.</p>
+<div class="mt-lg flex items-center justify-between">
+<span class="flex items-center gap-xs text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Alicia
+                                </span>
+<button class="text-primary font-label-lg text-label-lg font-bold">Explore</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- LGU Analytics Promo -->
+<section class="py-32 px-margin-desktop bg-primary text-on-primary">
+<div class="max-w-max-width mx-auto flex flex-col md:flex-row items-center gap-xl">
+<div class="md:w-1/2 space-y-lg">
+<h2 class="font-display-lg text-display-lg">Empowering Stewardship with Data</h2>
+<p class="font-body-lg text-body-lg opacity-90">Local Government Units (LGUs) can access real-time heatmaps, sentiment analysis, and resource allocation tools to ensure Bohol remains a pristine paradise.</p>
+<div class="flex flex-col gap-base">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined mt-1" data-icon="monitoring">monitoring</span>
+<div>
+<h4 class="font-title-lg text-title-lg">Crowd Density Prediction</h4>
+<p class="font-body-md text-body-md opacity-80">AI models predict peak times to prevent site degradation.</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined mt-1" data-icon="reviews">reviews</span>
+<div>
+<h4 class="font-title-lg text-title-lg">Sentiment Mapping</h4>
+<p class="font-body-md text-body-md opacity-80">Track visitor satisfaction across every Geopark landmark.</p>
+</div>
+</div>
+</div>
+<button class="mt-lg bg-surface text-primary px-xl py-lg rounded-xl font-bold hover:scale-105 transition-transform">Access Officer Portal</button>
+</div>
+<div class="md:w-1/2">
+<div class="bg-surface-container-low rounded-3xl p-lg shadow-2xl overflow-hidden border border-outline-variant rotate-2">
+<img alt="Dashboard Preview" class="w-full h-auto rounded-xl" data-alt="A high-tech digital dashboard interface for tourism officers. The UI features clean, minimalist charts in Primary Green and Ocean Blue, showing heatmaps of tourist activity and trend lines for environmental health. The background of the screen is white with subtle shadows, reflecting a professional and authoritative tool for regenerative analytics in a UNESCO Geopark setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAUNR_gPryNCrOWJ5vUVD05md277aP4Q1r_oL3BOxzoQ3HUDqCKeQMPvtKwmdaNULlepejnB8RjY0VDzaREQp16Px_IYqnqDYvAhLv_IfNrYEr6GVRu5ElfFwB-yoIJxhJj-TXdbVg3Q59Dr3RZnzGjhZUxMMiu2uwAS753OI6ZGGikK7vFtH5Mf0fWE76g37tbQiF_5pmVgSn5HksBMJRkMbMOSk34V6JNKszZf991UWq2SexirY571mXzv5Fy4Vx_Cn3Vca85UJ0"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant w-full py-xl px-margin-desktop">
+<div class="max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="space-y-sm text-center md:text-left">
+<span class="font-title-lg text-title-lg font-bold text-primary dark:text-primary-fixed">TouriSense Bohol</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">© 2024 TouriSense Bohol. Regenerative Analytics for Sustainable Tourism.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-xl">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-sm text-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-sm text-label-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-sm text-label-sm" href="#">LGU Portal</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-sm text-label-sm" href="#">Contact Support</a>
+</div>
+<div class="flex gap-md">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="facebook">social_leaderboard</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll for nav links (Mock implementation)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.parentElement.classList.add('ring-2', 'ring-secondary', 'border-transparent');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.parentElement.classList.remove('ring-2', 'ring-secondary', 'border-transparent');
+        });
+    </script>
+</body></html>

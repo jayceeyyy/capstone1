@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sentiment Analysis Detail | TouriSense Bohol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E0E0E0;
+        }
+        .sentiment-bar {
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c9bb;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#2e150b",
+                      "on-error": "#ffffff",
+                      "surface": "#f8f9fa",
+                      "on-tertiary-fixed-variant": "#603f33",
+                      "on-primary-fixed-variant": "#0c5216",
+                      "secondary-fixed": "#cfe5ff",
+                      "surface-dim": "#d9dadb",
+                      "inverse-primary": "#91d78a",
+                      "on-secondary-container": "#004470",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#191c1d",
+                      "outline": "#717a6d",
+                      "on-secondary-fixed": "#001d34",
+                      "primary": "#00450d",
+                      "surface-tint": "#2a6b2c",
+                      "surface-container-low": "#f3f4f5",
+                      "on-secondary-fixed-variant": "#004a78",
+                      "tertiary-container": "#6c493d",
+                      "on-primary-fixed": "#002203",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#191c1d",
+                      "on-tertiary-container": "#e9baaa",
+                      "on-surface-variant": "#41493e",
+                      "surface-container": "#edeeef",
+                      "surface-container-highest": "#e1e3e4",
+                      "secondary-fixed-dim": "#99cbff",
+                      "tertiary-fixed-dim": "#ebbcac",
+                      "primary-fixed-dim": "#91d78a",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#acf4a4",
+                      "surface-container-high": "#e7e8e9",
+                      "on-primary-container": "#90d689",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c0c9bb",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-variant": "#e1e3e4",
+                      "surface-bright": "#f8f9fa",
+                      "tertiary-fixed": "#ffdbcf",
+                      "inverse-surface": "#2e3132",
+                      "secondary-container": "#62b4fe",
+                      "secondary": "#00629e",
+                      "background": "#f8f9fa",
+                      "tertiary": "#523327",
+                      "primary-container": "#1b5e20",
+                      "inverse-on-surface": "#f0f1f2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "margin-desktop": "48px",
+                      "base": "8px",
+                      "xl": "32px",
+                      "max-width": "1440px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "label-sm": ["11px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant py-lg px-md z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">TouriSense</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Regenerative Analytics</p>
+</div>
+<div class="flex items-center gap-md px-sm mb-xl py-md bg-surface-container rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-lg text-label-lg font-bold truncate text-on-surface">Officer Portal</p>
+<p class="text-[10px] text-on-surface-variant truncate">Bohol Geopark Admin</p>
+</div>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md bg-secondary-container text-on-secondary-container rounded-xl font-bold translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-lg text-label-lg">Sentiment Analysis</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-lg text-label-lg">Crowd Heatmaps</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-lg text-label-lg">Destinations</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-label-lg text-label-lg">Records</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg border-t border-outline-variant space-y-xs">
+<button class="w-full bg-primary text-on-primary py-md px-lg rounded-xl font-bold text-label-lg mb-lg hover:opacity-90 transition-all">
+                Generate Report
+            </button>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-lg text-label-lg">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen">
+<!-- Header / Toolbar -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md px-margin-desktop h-20 flex items-center justify-between border-b border-outline-variant">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Sentiment Analysis</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Real-time Visitor Feedback Dashboard</p>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative group">
+<span class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:outline-none focus:ring-2 focus:ring-secondary w-64 transition-all" placeholder="Search keywords..." type="text"/>
+</div>
+<button class="p-sm rounded-full hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<div class="px-margin-desktop py-xl max-w-max-width mx-auto">
+<!-- Filters & Global Stats -->
+<section class="flex flex-col md:flex-row gap-lg items-end mb-xl">
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-md w-full">
+<div class="space-y-xs">
+<label class="font-label-sm text-label-sm text-outline px-sm">Municipality</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-body-md focus:ring-primary">
+<option>All Municipalities</option>
+<option>Tagbilaran City</option>
+<option>Panglao</option>
+<option>Carmen</option>
+<option>Anda</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-sm text-label-sm text-outline px-sm">Date Range</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-body-md">
+<option>Last 30 Days</option>
+<option>Last Quarter</option>
+<option>Year to Date</option>
+</select>
+</div>
+</div>
+<div class="flex gap-md w-full md:w-auto">
+<div class="flex-1 md:flex-none glass-card p-lg rounded-xl border-l-4 border-primary min-w-[180px]">
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase">Net Sentiment</p>
+<div class="flex items-baseline gap-sm">
+<h3 class="text-display-lg font-display-lg text-primary">78<span class="text-headline-md">%</span></h3>
+<span class="text-primary-container font-bold text-label-lg">+4.2%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid - Sentiment Visuals -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-xl">
+<!-- Chart: Category Breakdown -->
+<div class="lg:col-span-8 glass-card p-xl rounded-xl">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface">Category Performance</h4>
+<p class="text-on-surface-variant text-body-md">Sentiment score weighted by feedback volume</p>
+</div>
+<button class="p-sm text-outline hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div class="space-y-lg">
+<!-- Accommodation -->
+<div class="space-y-xs">
+<div class="flex justify-between font-label-lg text-label-lg">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-sm">hotel</span> Accommodation</span>
+<span class="font-bold text-primary">84%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="sentiment-bar h-full bg-primary rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<!-- Transport -->
+<div class="space-y-xs">
+<div class="flex justify-between font-label-lg text-label-lg">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-sm">directions_bus</span> Transport</span>
+<span class="font-bold text-error">42%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="sentiment-bar h-full bg-error rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<!-- Environment -->
+<div class="space-y-xs">
+<div class="flex justify-between font-label-lg text-label-lg">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-sm">forest</span> Environment</span>
+<span class="font-bold text-primary">91%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="sentiment-bar h-full bg-primary rounded-full" style="width: 91%"></div>
+</div>
+</div>
+<!-- Safety -->
+<div class="space-y-xs">
+<div class="flex justify-between font-label-lg text-label-lg">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-sm">security</span> Safety</span>
+<span class="font-bold text-secondary">76%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="sentiment-bar h-full bg-secondary rounded-full" style="width: 76%"></div>
+</div>
+</div>
+</div>
+<div class="mt-xl p-lg bg-error-container rounded-lg flex items-center gap-md">
+<span class="material-symbols-outlined text-on-error-container">warning</span>
+<p class="text-body-md text-on-error-container">Critical Alert: <strong>'Transport delays'</strong> and <strong>'Outdated pricing'</strong> have increased by 15% in the last week.</p>
+</div>
+</div>
+<!-- Word Cloud Module -->
+<div class="lg:col-span-4 glass-card p-xl rounded-xl relative overflow-hidden flex flex-col">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-lg">Keyword Pulse</h4>
+<div class="flex-1 flex flex-wrap gap-md content-center justify-center items-center">
+<span class="text-display-lg text-primary font-bold opacity-100 hover:scale-110 transition-transform cursor-default">Beautiful</span>
+<span class="text-headline-md text-secondary-container font-semibold opacity-90 hover:scale-110 transition-transform cursor-default">Clean</span>
+<span class="text-title-lg text-error font-medium opacity-80 hover:scale-110 transition-transform cursor-default">Expensive</span>
+<span class="text-headline-lg text-primary-fixed-dim font-bold opacity-100 hover:scale-110 transition-transform cursor-default">Nature</span>
+<span class="text-body-lg text-outline font-normal opacity-60 hover:scale-110 transition-transform cursor-default">Crowded</span>
+<span class="text-title-lg text-tertiary-container font-medium opacity-90 hover:scale-110 transition-transform cursor-default">Friendly</span>
+<span class="text-headline-md text-error-container font-bold opacity-100 hover:scale-110 transition-transform cursor-default">Delays</span>
+<span class="text-body-md text-outline-variant font-normal opacity-50 hover:scale-110 transition-transform cursor-default">Pricing</span>
+<span class="text-title-lg text-primary font-medium opacity-70 hover:scale-110 transition-transform cursor-default">Pristine</span>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant">
+<p class="text-label-sm text-on-surface-variant">Top trending keyword: <span class="font-bold text-primary">Beautiful (3.2k mentions)</span></p>
+</div>
+</div>
+</section>
+<!-- Review Feed -->
+<section class="glass-card rounded-xl overflow-hidden">
+<div class="p-xl border-b border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface">Recent Feedback Feed</h4>
+<p class="text-body-md text-on-surface-variant">NLP-scored reviews from social media and local portals</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface-container-high px-md py-sm rounded-lg font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors">Positive</button>
+<button class="bg-surface-container-high px-md py-sm rounded-lg font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors">Neutral</button>
+<button class="bg-surface-container-high px-md py-sm rounded-lg font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors">Critical</button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant max-h-[600px] overflow-y-auto">
+<!-- Review 1 -->
+<div class="p-xl hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Reviewer" class="w-full h-full object-cover" data-alt="A portrait photograph of a smiling young adult man of Southeast Asian descent, looking directly at the camera. The lighting is soft and natural, suggesting an outdoor setting in a tropical garden. The background is a blurred lush green foliage, fitting the eco-tourism brand. The image has a warm, inviting, and professional tone with high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1IIwv0iFMM5TxVhCuE3tiGFO2dBQ2BcISpk00ad5bJ7SMDQucPcCkPFjqpyPsstJyvPf9pLi4MiNGkn8TD8BA9CxDSG0eQUTg5SJKiucso1JF-Ix0tznvNaWglxkMu-TYsBfyDpK8DRFlnavm91p8mept52leB1a6F3V38fsnyWe8S8DzSe3AN1ErCgmW4ZWuQYJ8gVoTgM8bQLGDNWTAYx8-SexjMMJd6ORRm8HHBWconW_x6ltYrOeUY8U6DxD16rV85SXBRBpt"/>
+</div>
+<div>
+<p class="font-bold text-on-surface text-body-md">Marco S. <span class="font-normal text-outline text-label-sm ml-base">2 hours ago • Panglao</span></p>
+<div class="flex gap-xs mt-xs">
+<span class="px-sm py-[2px] bg-primary-fixed text-on-primary-fixed text-[10px] font-bold rounded uppercase">Positive</span>
+<span class="px-sm py-[2px] bg-surface-container text-on-surface-variant text-[10px] font-bold rounded uppercase">Accommodation</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="text-right">
+<p class="text-label-lg font-bold text-primary">Sentiment Score</p>
+<p class="text-display-lg font-display-lg text-primary -mt-1">0.92</p>
+</div>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-lg leading-relaxed mb-md">
+                            "The resort sustainability practices were impressive. It's rare to see such genuine commitment to the local ecosystem while maintaining luxury. The staff was incredibly knowledgeable about the Geopark."
+                        </p>
+<div class="flex gap-md opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-primary font-label-lg text-label-lg flex items-center gap-xs"><span class="material-symbols-outlined text-sm">reply</span> Flag for LGU Response</button>
+<button class="text-on-surface-variant font-label-lg text-label-lg flex items-center gap-xs"><span class="material-symbols-outlined text-sm">share</span> Export to Slide</button>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="p-xl hover:bg-surface-container-low transition-colors group bg-error/5">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Reviewer" class="w-full h-full object-cover" data-alt="A portrait photograph of a middle-aged woman with a thoughtful expression, looking slightly away from the camera. The setting is an open-air terminal with modern architectural elements. The lighting is bright and airy, consistent with a clean and professional UI aesthetic. The overall mood is serious and contemplative, reflecting her critical feedback on tourism infrastructure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLMrmPEFCuQrGfZoXHUyvBKIgqHMzM0ET7UbpwlBPAyLjBSP9p0bHz_HqiQ6FuQi82bsBBwCDzLEHWvKSnSpQo4iclJuIhExVRhZ4jSULCjG_iukJhjXBwzKdQzG7y9tKsCVMyrOfMRLFvC-sejzWwoFsQ3I8InHKwZ2a2EEtDxwPcnGGWlaUnnAqcJTpi5UGGBneJtzujNPQMG8ZB5P3Qi_Q8AztrirVnk03EInEgBOHkIYUeP5sq9yWZTAoHUJQ7j-7KvrEpkIkk"/>
+</div>
+<div>
+<p class="font-bold text-on-surface text-body-md">Elena V. <span class="font-normal text-outline text-label-sm ml-base">5 hours ago • Tagbilaran Pier</span></p>
+<div class="flex gap-xs mt-xs">
+<span class="px-sm py-[2px] bg-error text-on-error text-[10px] font-bold rounded uppercase">Critical</span>
+<span class="px-sm py-[2px] bg-surface-container text-on-surface-variant text-[10px] font-bold rounded uppercase">Transport</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="text-right">
+<p class="text-label-lg font-bold text-error">Sentiment Score</p>
+<p class="text-display-lg font-display-lg text-error -mt-1">0.18</p>
+</div>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-lg leading-relaxed mb-md">
+                            "Really disappointed with the <span class="bg-error-container text-on-error-container px-sm rounded">transport delays</span> at the pier. Waited 2 hours for a pre-booked van. Also, the <span class="bg-error-container text-on-error-container px-sm rounded">outdated pricing</span> on the brochures led to an argument with the driver. Needs immediate fixing."
+                        </p>
+<div class="flex gap-md opacity-100 transition-opacity">
+<button class="text-error font-label-lg text-label-lg flex items-center gap-xs font-bold"><span class="material-symbols-outlined text-sm">priority_high</span> Escalate to DOT</button>
+<button class="text-on-surface-variant font-label-lg text-label-lg flex items-center gap-xs"><span class="material-symbols-outlined text-sm">reply</span> Send Correction</button>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="p-xl hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Reviewer" class="w-full h-full object-cover" data-alt="A portrait of a cheerful tourist man wearing a sun hat and sunglasses on his head, standing at a viewpoint overlooking Chocolate Hills in Bohol. The lighting is golden hour, creating a warm and vibrant atmosphere. The background shows the iconic geological formations of Bohol, aligning with the Geopark theme. The photo is high-resolution, bright, and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLdeEhnarcH3j-sRcdQxFr-XW0KgJShEs76WQAe-Lz7G7ICNzXMyD6sMFNPtfrdHI_5kqbeWuI1W9X-LmdIm24EESBVBUIfZqjX6yKHkxf8pNMu2qcElWg2Gdq9Bj8CVbbU31MmlhH7ek2HrMcKDVwKdfsXyEPfOjJrT8HORKNzVaQFyr6XwrVBSu4jvRMV5H6btMb-aLzKcaDSxI0pG41re66Fek22uiyvxxDyvoIsVojku8I_3lyDsFcu5xLm0DbA_KP0bggRFUW"/>
+</div>
+<div>
+<p class="font-bold text-on-surface text-body-md">John Doe <span class="font-normal text-outline text-label-sm ml-base">Yesterday • Carmen</span></p>
+<div class="flex gap-xs mt-xs">
+<span class="px-sm py-[2px] bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase">Neutral</span>
+<span class="px-sm py-[2px] bg-surface-container text-on-surface-variant text-[10px] font-bold rounded uppercase">Environment</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="text-right">
+<p class="text-label-lg font-bold text-secondary">Sentiment Score</p>
+<p class="text-display-lg font-display-lg text-secondary -mt-1">0.55</p>
+</div>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-lg leading-relaxed mb-md">
+                            "The views at Chocolate Hills were stunning. However, the crowd management was just okay. It felt a bit too packed at the peak. Beautiful place but needs better flow."
+                        </p>
+</div>
+</div>
+<div class="p-lg bg-surface-container text-center border-t border-outline-variant">
+<button class="text-primary font-bold text-label-lg hover:underline transition-all">Load More Feed Items</button>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-highest border-t border-outline-variant mt-xl">
+<div class="flex flex-col gap-xs">
+<h5 class="font-title-lg text-title-lg font-bold text-primary">TouriSense</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 TouriSense Bohol. Regenerative Analytics for Sustainable Tourism.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">LGU Portal</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for bars
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.sentiment-bar');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+
+        // Hover effect for word cloud
+        document.querySelectorAll('.lg\\:col-span-4 span').forEach(word => {
+            word.addEventListener('mouseenter', () => {
+                word.style.textShadow = '0 0 20px rgba(0,69,13,0.2)';
+            });
+            word.addEventListener('mouseleave', () => {
+                word.style.textShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TouriSense | Personalized Recommendations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#2e150b",
+                      "on-error": "#ffffff",
+                      "surface": "#f8f9fa",
+                      "on-tertiary-fixed-variant": "#603f33",
+                      "on-primary-fixed-variant": "#0c5216",
+                      "secondary-fixed": "#cfe5ff",
+                      "surface-dim": "#d9dadb",
+                      "inverse-primary": "#91d78a",
+                      "on-secondary-container": "#004470",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#191c1d",
+                      "outline": "#717a6d",
+                      "on-secondary-fixed": "#001d34",
+                      "primary": "#00450d",
+                      "surface-tint": "#2a6b2c",
+                      "surface-container-low": "#f3f4f5",
+                      "on-secondary-fixed-variant": "#004a78",
+                      "tertiary-container": "#6c493d",
+                      "on-primary-fixed": "#002203",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#191c1d",
+                      "on-tertiary-container": "#e9baaa",
+                      "on-surface-variant": "#41493e",
+                      "surface-container": "#edeeef",
+                      "surface-container-highest": "#e1e3e4",
+                      "secondary-fixed-dim": "#99cbff",
+                      "tertiary-fixed-dim": "#ebbcac",
+                      "primary-fixed-dim": "#91d78a",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#acf4a4",
+                      "surface-container-high": "#e7e8e9",
+                      "on-primary-container": "#90d689",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c0c9bb",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-variant": "#e1e3e4",
+                      "surface-bright": "#f8f9fa",
+                      "tertiary-fixed": "#ffdbcf",
+                      "inverse-surface": "#2e3132",
+                      "secondary-container": "#62b4fe",
+                      "secondary": "#00629e",
+                      "background": "#f8f9fa",
+                      "tertiary": "#523327",
+                      "primary-container": "#1b5e20",
+                      "inverse-on-surface": "#f0f1f2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "margin-desktop": "48px",
+                      "base": "8px",
+                      "xl": "32px",
+                      "max-width": "1440px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "label-sm": ["11px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-background border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none h-20 fixed top-0 left-0 right-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-max-width mx-auto h-full">
+<div class="font-display-lg text-display-lg font-bold text-primary dark:text-primary-fixed">TouriSense</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors" href="#">Destinations</a>
+<a class="font-label-lg text-label-lg text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1" href="#">Recommendations</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors" href="#">Feedback</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors" href="#">Admin Dashboard</a>
+</nav>
+<div class="flex items-center gap-md">
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-md py-xs border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48" placeholder="Search destinations..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-xs rounded-full transition-all">language</button>
+<button class="material-symbols-outlined text-primary p-xs rounded-full transition-all border border-outline-variant">account_circle</button>
+</div>
+</div>
+</header>
+<main class="pt-20 min-h-screen flex flex-col md:flex-row max-w-max-width mx-auto">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-80 bg-surface-container-low dark:bg-surface-container-lowest p-lg border-r border-outline-variant sticky top-20 h-fit md:h-[calc(100vh-80px)] overflow-y-auto">
+<div class="mb-xl">
+<h2 class="font-title-lg text-title-lg mb-md text-primary">Discovery Filters</h2>
+<!-- Budget Filter -->
+<div class="mb-lg">
+<label class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant mb-sm block">Budget Range</label>
+<div class="flex flex-col gap-xs">
+<label class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high cursor-pointer transition-all">
+<input class="rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="text-body-md">Economy</span>
+</label>
+<label class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high cursor-pointer transition-all">
+<input checked="" class="rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="text-body-md">Mid-range</span>
+</label>
+<label class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high cursor-pointer transition-all">
+<input class="rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="text-body-md">Luxury</span>
+</label>
+</div>
+</div>
+<!-- Vibe Filter -->
+<div class="mb-lg">
+<label class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant mb-sm block">Experience Vibe</label>
+<div class="flex flex-wrap gap-xs">
+<span class="px-md py-xs bg-primary-container text-on-primary-fixed font-label-lg rounded-full cursor-pointer hover:opacity-80 transition-all">Adventure</span>
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant font-label-lg rounded-full cursor-pointer hover:bg-secondary-container transition-all">Relaxation</span>
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant font-label-lg rounded-full cursor-pointer hover:bg-secondary-container transition-all">Heritage</span>
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant font-label-lg rounded-full cursor-pointer hover:bg-secondary-container transition-all">Eco-Tourism</span>
+</div>
+</div>
+<!-- Location Filter -->
+<div class="mb-lg">
+<label class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant mb-sm block">Location</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+<option>All of Bohol</option>
+<option>Panglao Island</option>
+<option>Chocolate Hills Area</option>
+<option>Anda Region</option>
+<option>Loboc Riverfront</option>
+</select>
+</div>
+</div>
+<!-- Weather Widget -->
+<div class="bg-secondary-container text-on-secondary-container p-lg rounded-xl mb-lg">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-lg opacity-80">Bohol, Philippines</p>
+<h3 class="font-headline-md">29°C</h3>
+</div>
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">partly_cloudy_day</span>
+</div>
+<p class="text-body-md font-medium">Perfect for Island Hopping</p>
+<div class="mt-md border-t border-on-secondary-container/20 pt-sm flex justify-between text-label-sm">
+<span>Humidity: 74%</span>
+<span>Wind: 12km/h</span>
+</div>
+</div>
+<!-- Live Transportation -->
+<div class="bg-surface-container-highest p-lg rounded-xl">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary">directions_bus</span>
+<h3 class="font-title-lg">Live Transport</h3>
+</div>
+<ul class="space-y-md">
+<li class="flex flex-col border-b border-outline-variant pb-xs">
+<div class="flex justify-between items-center">
+<span class="font-label-lg">OceanJet Ferry</span>
+<span class="text-[10px] px-sm py-0.5 bg-on-primary-fixed-variant text-white rounded uppercase">On Time</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Cebu to Tagbilaran - 14:30</span>
+</li>
+<li class="flex flex-col">
+<div class="flex justify-between items-center">
+<span class="font-label-lg">Tourist Bus</span>
+<span class="text-[10px] px-sm py-0.5 bg-error text-white rounded uppercase">Delayed 10m</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Chocolate Hills - 15:15</span>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content -->
+<section class="flex-1 p-margin-desktop bg-surface overflow-x-hidden">
+<!-- Hero Recommendations -->
+<div class="mb-xl">
+<div class="flex items-end justify-between mb-lg">
+<div>
+<h1 class="font-display-lg text-headline-lg md:text-display-lg text-primary mb-xs">Recommended for You</h1>
+<p class="text-body-lg text-on-surface-variant">Based on your recent interest in 'Sustainable Adventure'.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden group hover:shadow-lg transition-all">
+<div class="relative h-64">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A cinematic wide shot of the Chocolate Hills in Bohol at sunrise. The symmetrical green conical hills stretch to the horizon under a soft pink and golden sky. Mist clings to the valleys between the hills, creating a serene, dreamlike atmosphere. The visual style is crisp and professional, emphasizing the vibrant natural greens and the warm, ethereal lighting of the dawn." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH3JXfYH1uFARMd7E2uQIv29X6lgOzEgZDTs8fXU6XHDXs4kWUhGAnxs5euMEX098P_ntwnaebOHWUfQSbcEQsrBNp1QqVykFLKfPdU6uWCEXNqXizl_ab3LwXc2aOTAx0lWAjKdrrBTB1-yXzq6Ux3XWF3w07O6NDZQKJHrvJXIxxHiFAWPbJOlsC_gqWj0UQ7_2CRUQCB1OlsK-_4IgyVKU9H9M253zCXT978WGmBXn9MFF3qzZJ0XMxWfXGZggMRVf7rv35dqm5"/>
+<div class="absolute top-md right-md bg-primary text-white px-md py-xs rounded-full font-label-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                98% Match
+                            </div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-on-surface">Chocolate Hills</h3>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg">4.9</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant mb-md">Adventure | Nature | Heritage</p>
+<div class="flex items-center gap-sm p-sm bg-primary-fixed-dim/20 rounded-lg">
+<span class="material-symbols-outlined text-primary">sentiment_satisfied</span>
+<span class="text-label-sm font-bold text-primary">92% Positive Vibes</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden group hover:shadow-lg transition-all">
+<div class="relative h-64">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A lush, vibrant turquoise river winding through a dense tropical jungle in Bohol. Sunlight filters through the thick canopy of palm trees, creating dappled patterns on the water's surface. A traditional Filipino floating restaurant boat is partially visible, suggesting a peaceful river cruise experience. The lighting is high-contrast and saturated, highlighting the deep greens and bright blues of the landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6r2dmAZpmngLBzkFwVsUa1l2L6mCyGk-1Pe7a8uOaL3IHgtS1zEmXCxpKe02lcwPTbV0C90UPXrGyotkv3NM5kYCOP5DfqOFmoN_ebZi3estIFxfy1LqpMLHflBZwzMBdWqfpum7EoUBj6xAPozVCHqep5UDFuv1geh5Rmr2i2yDXzW_0rsNXi-SYe-eCQ1_JC0StPHwA7uRb9XT-nftGxaD-IVraFT6VXbZRDob_uVyqZjOc3313TbQ88p2FbSZH7XijnIwnOVno"/>
+<div class="absolute top-md right-md bg-primary text-white px-md py-xs rounded-full font-label-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                85% Match
+                            </div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-on-surface">Loboc River Cruise</h3>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg">4.7</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant mb-md">Relaxation | Dining | Culture</p>
+<div class="flex items-center gap-sm p-sm bg-primary-fixed-dim/20 rounded-lg">
+<span class="material-symbols-outlined text-primary">sentiment_satisfied</span>
+<span class="text-label-sm font-bold text-primary">88% Positive Vibes</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden group hover:shadow-lg transition-all">
+<div class="relative h-64">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pristine white sand beach in Panglao, Bohol, with crystal clear shallow turquoise water. In the distance, several traditional outrigger boats float peacefully. The foreground shows fine, powdery sand and the shadow of a palm tree. The lighting is bright and summery, capturing the quintessential tropical paradise feel with a clean, high-key aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM9h49GL6hUFdZhme4BAThCwK-3GS1UIbjqZlmrv-4LCbSQmliOAfqIYl5FUsMLIax3TJbprmL5ibIPveYvoQ9msWZ-LtFNmhPjzr4BDcmcdQE1w5M3xazvqfzY9HnKsGuelSaCLZxF9Jd6Kq1W05Sy6hKR4Zr5Kc2yGHFTtb4GVFAejcNX1J5QZusbYGLwrOaPGMCMxtyCxo-f8BaZPEpznf9a0yLmkBu6Pjs6IhyWDHbmyIwi8Es-ZA4whtD4mxxx9lN0aQGpArp"/>
+<div class="absolute top-md right-md bg-primary text-white px-md py-xs rounded-full font-label-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                82% Match
+                            </div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-on-surface">Alona Beach</h3>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg">4.5</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant mb-md">Sun | Diving | Nightlife</p>
+<div class="flex items-center gap-sm p-sm bg-primary-fixed-dim/20 rounded-lg">
+<span class="material-symbols-outlined text-primary">sentiment_satisfied</span>
+<span class="text-label-sm font-bold text-primary">76% Positive Vibes</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Lesser-Known Treasures -->
+<section class="mt-xl py-xl bg-tertiary-fixed rounded-3xl p-margin-desktop overflow-hidden relative">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary-container rounded-full opacity-20 blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-md mb-lg">
+<div class="p-sm bg-primary text-white rounded-lg">
+<span class="material-symbols-outlined">explore</span>
+</div>
+<h2 class="font-headline-md text-on-tertiary-fixed">Lesser-Known Treasures</h2>
+</div>
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pb-md">
+<!-- Treasure 1 -->
+<div class="min-w-[320px] bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+<img class="h-48 w-full object-cover" data-alt="A spectacular tiered waterfall hidden deep within a lush Philippine jungle. The water cascades over limestone rocks into a wide, milky-blue pool. Tall, green ferns and tropical trees frame the waterfall, creating a secluded and pristine natural environment. The lighting is soft and diffused, highlighting the ethereal blue of the water and the rich textures of the surrounding foliage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Trc51uGMv_bDRvlMzzp8flWOHOSOQxw_xhoTwnzW7npYlQ8k9J_Zb1_MhyIU70MpaB8sqF5n3kqW2zMtHZ-1t7pb2g2s2zx-p02VlBwGN2kNe4wzDTk3POaT1_pmv2IXX1cyGS9tx4zbkfG8OgvdeJV6CXhe5bgpje_KRZecCJMw8W7x4DkWRNCN0YuOX2TYYeR7LKxUA6jEoIgpI2vfEI2__iC097vBGAR9UpMbukD9-ZvIOZ_eQx0hQ3RYouxqoe7kcmDTZXoE"/>
+<div class="p-lg">
+<h4 class="font-title-lg mb-xs">Can-Umantad Falls</h4>
+<p class="text-body-md text-on-surface-variant mb-md">Bohol's highest waterfall, tucked away in the Candijay region.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-label-sm text-primary font-bold">Eco-Tourism Favorite</span>
+<button class="material-symbols-outlined text-primary hover:bg-primary/10 p-xs rounded-full">arrow_forward</button>
+</div>
+</div>
+</div>
+<!-- Treasure 2 -->
+<div class="min-w-[320px] bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+<img class="h-48 w-full object-cover" data-alt="An expansive, quiet white sand beach in Anda, Bohol, at dusk. The sky is painted with shades of lavender and deep blue. The calm sea gently laps the shore, reflecting the colors of the twilight sky. There are no crowds, only a few palm trees leaning over the sand. The mood is tranquil and contemplative, presented with a minimalist, clean visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMrg-_pC8Zgk7ldFKbc9efgEuDH0MMGkngRwWz3qGKgiLfH71NTk6_4XPEZBPNU5r2fy70bx0oK7vlAKyYLhnfseO5Z4TtPmpyAy9yoCqwzSmek3Mh5KAfq9FYAN0caldZH4CUx-BbZR__ylACi00Aq6SoCCRcQgcVEJUgYrXNcG91UPrizbiTBODLHF9NCaOL3Pfyy15_p-5ahyCN-3AHY7yiebr8NIYP786xZzJNFHA3BSaUGGv66indXFxtTbAQFirWzEcE6UQs"/>
+<div class="p-lg">
+<h4 class="font-title-lg mb-xs">Anda White Beach</h4>
+<p class="text-body-md text-on-surface-variant mb-md">Quiet, pristine sands that rival Boracay but without the crowds.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-label-sm text-primary font-bold">Relaxation Gem</span>
+<button class="material-symbols-outlined text-primary hover:bg-primary/10 p-xs rounded-full">arrow_forward</button>
+</div>
+</div>
+</div>
+<!-- Treasure 3 -->
+<div class="min-w-[320px] bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+<img class="h-48 w-full object-cover" data-alt="A small, fascinating cave pool in Bohol with crystal clear, deep blue freshwater. The cave walls are made of textured limestone and are partially lit by natural sunlight streaming through a hole in the ceiling. The water is so still it looks like glass. The visual style is dramatic yet serene, focusing on the interplay of light and shadow within the natural cavern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArrEpPv-1rUYl3rrmDJ1QOu1PcDwVhg7XCY9iSthOSkVsMSmVgc3Yn3_ogybmbpbLD4WVNOYh-uP45puhJz5NOBKc441uLdLrReEuXtxiMqDr5qRg4dIZuTu6gOdD2ZYQI9MFKuS1LmUJloX9SbS0LK4eN1KwnrU_LpSmnOIUrs5r3bLpqoAFahhFGqihfQXo_GYEzWqv8x0QIyxv5XEZmH-HEDQ1vgKAu_j5duFXNWZPBSQddEoEwHXLbr5Z26ptj7EgdJVefRzVv"/>
+<div class="p-lg">
+<h4 class="font-title-lg mb-xs">Cabagnow Cave Pool</h4>
+<p class="text-body-md text-on-surface-variant mb-md">A natural limestone sinkhole perfect for a refreshing jump.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-label-sm text-primary font-bold">Adventure Secret</span>
+<button class="material-symbols-outlined text-primary hover:bg-primary/10 p-xs rounded-full">arrow_forward</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant w-full py-xl px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="flex flex-col gap-sm">
+<div class="font-title-lg text-title-lg font-bold text-primary dark:text-primary-fixed">TouriSense Bohol</div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant max-w-sm">© 2024 TouriSense Bohol. Regenerative Analytics for Sustainable Tourism.</p>
+</div>
+<div class="flex gap-xl">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">LGU Portal</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for filter chips
+        document.querySelectorAll('.px-md.py-xs').forEach(chip => {
+            chip.addEventListener('click', () => {
+                if(chip.classList.contains('bg-primary-container')) {
+                    chip.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+                    chip.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                } else {
+                    chip.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                    chip.classList.add('bg-primary-container', 'text-on-primary-fixed');
+                }
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary', 'border-transparent');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary', 'border-transparent');
+        });
+    </script>
+</body></html>
